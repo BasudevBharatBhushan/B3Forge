@@ -28,6 +28,29 @@ Requires Node 22 or newer.
 | **Functional over browser tests** | Prove behavior at the lowest layer that can. Browser tests get planned in detail and then never run. |
 | **Bounded loops** | Test-fix loops cap at 3 cycles. After that, the spec is wrong, not the code. |
 
+## Structured subagent orchestration
+
+**B3Forge turns a ticket into controlled, reviewable parallel work.** The orchestrator breaks
+the approved plan into file-scoped subtasks, assigns each to the right specialist, and checks
+every diff against its acceptance condition before marking work complete.
+
+- **`impl-small`** — precise, mechanical edits at known locations.
+- **`impl-mid`** — changes that need design judgment or careful reasoning about contracts
+  and invariants.
+- **Parallel by ownership** — agents can work in the same wave only when their file sets do
+  not overlap. Shared foundations finish before dependent work begins.
+- **Review before completion** — the orchestrator reads each actual diff and runs the
+  subtask sanity gate; an agent's completion claim alone is not evidence.
+
+```mermaid
+flowchart LR
+    T[Approved ticket] --> O[Orchestrator splits by file]
+    O --> S[Assign impl-small / impl-mid]
+    S --> P[Parallel disjoint work]
+    P --> R[Read every diff and verify]
+    R --> C[Mark complete]
+```
+
 ---
 
 ## Adopt it

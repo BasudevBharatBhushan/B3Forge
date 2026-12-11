@@ -19,10 +19,24 @@ deliverables, still written.)* Plan-mode output is transient: paste it into the 
 
 ## Two parts, two audiences
 
-- *Part A — Summary* (lead/manager): what's wrong, what changes, impact & risk, plain
-  language, no paths/names/line numbers/jargon, ≤25 lines.
+- *Part A — Summary* (anyone orienting to the work): lead with a brief at-a-glance section
+  using phrases for purpose, actors/entry, flow, outcome, and scope as relevant. Scale it to
+  complexity; include a rough wireframe or text-based diagram only when it clarifies the
+  experience. No paths/names/line numbers/jargon; never invent requirements.
 - *Part B — Technical Detail* (implementing agent): root cause with `file:line`, non-goals,
   discovery, plan, subtasks, verification. Write B first, compress into A.
+
+The brief communicates the intended experience; it does not replace or repeat Part B. Small
+tasks may use only purpose, outcome, and scope. UI tickets should show what the user sees
+when known; workflow tickets should show order and decisions. Backend, data, API, and bug-fix
+tickets may stay text-only when a diagram adds no clarity.
+
+## B4a — schema changes
+
+Any ticket touching the database schema fills B4a (module parent: M3a): one table row per
+table/column/index/constraint changed — name, type, nullable, default, keys, reversible,
+purpose. Never prose only; the table is what the developer approves. No schema change →
+exactly `None — no schema change`.
 
 ## B7 — behavior changes
 

@@ -21,22 +21,42 @@
 
 # Part A — Summary
 
-> **Audience: technical lead / manager.** Same rules as the component ticket template:
-> no file paths, no function names, no jargon, ≤25 lines total, evidenced in Part B.
+> **Audience: anyone trying to understand the module.** Start with a compact visual-first
+> brief; use phrases, omit fields that add no clarity, and include a diagram only when it
+> helps explain the module. No paths, function names, or jargon. Claims must be evidenced
+> in Part B; do not repeat the brief there.
 
-## A1. What this module does
+## A0. At a glance
+
+- **Purpose:** [capability this module adds]
+- **Actors / entry:** [who uses it and where it starts, if relevant]
+- **Flow:** [short phrases, or optional diagram]
+- **Outcome:** [what users or connected systems can do]
+- **Scope:** [module boundary and exclusions]
+
+## A1. Visual (optional)
+
+<!-- Use a rough component, workflow, or data-flow diagram only when it clarifies the shape.
+     Do not invent requirements. -->
+
+```mermaid
+flowchart LR
+  A[Entry point] --> B[Module capability] --> C[Outcome]
+```
+
+## A2. What this module does
 
 - [Business capability this module adds, in plain language.]
 
-## A2. Why now
+## A3. Why now
 
 - [The trigger — PRD, request, dependency on another initiative.]
 
-## A3. Shape, in short
+## A4. Shape, in short
 
 1. [One line per component — named by what it achieves, not how it is coded.]
 
-## A4. Impact & risk
+## A5. Impact & risk
 
 - **Touches:** [systems / areas this module plugs into, in words]
 - **Could break:** [what to watch — or "nothing existing"]
@@ -69,6 +89,16 @@ PRD / spec: [path or link] | Requested by: [name] | Date: YYYY-MM-DD
 
 - [Decision + why — data model, key abstractions, module boundaries. This is what makes
   the children independently buildable without re-deriving the design each time.]
+
+### M3a. Data model
+
+<!-- REQUIRED when the module adds or changes schema — approving this parent approves it for
+     every child. Same table and rules as TICKET_TEMPLATE.md B4a; each child's B4a copies its
+     own rows from here. No schema change → exactly `None — no schema change`. -->
+
+| # | Change | Table | Column / object | Type | Nullable | Default | Keys / constraints | Reversible | Purpose | Child |
+|---|--------|-------|-----------------|------|----------|---------|--------------------|------------|---------|-------|
+| 1 | ADD TABLE | `table_name` | — | — | — | — | PK `id` | Yes — drop table | [why it exists] | T-NNN.1 |
 
 ## M4. Cross-Component Contracts
 

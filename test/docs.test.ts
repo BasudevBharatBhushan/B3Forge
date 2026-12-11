@@ -115,3 +115,13 @@ test('behavior book: README, B7 template section, no PHASE 3 placeholders', () =
     assert.ok(!read(`.claude/skills/${skill}/SKILL.md`).includes('PHASE 3'), `${skill} still has a PHASE 3 placeholder`);
   }
 });
+
+test('ticket templates carry the structured schema-changes table', () => {
+  const header = '| # | Change | Table | Column / object | Type | Nullable | Default | Keys / constraints | Reversible | Purpose |';
+  const ticket = read('.agents/templates/TICKET_TEMPLATE.md');
+  assert.ok(ticket.includes('## B4a. Schema changes'));
+  assert.ok(ticket.includes(header));
+  assert.ok(read('.agents/templates/MODULE_TICKET_TEMPLATE.md').includes('### M3a. Data model'));
+  assert.ok(read('.agents/templates/EXAMPLE_TICKET.md').includes('## B4a. Schema changes'));
+  assert.ok(read('.agents/rules/database.md').includes('B4a'));
+});

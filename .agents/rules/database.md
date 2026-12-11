@@ -24,6 +24,11 @@ permission.
 4. Record in the ticket that execution is pending — the ticket cannot close on the
    assumption that someone ran it
 
+**Every schema change is listed in the ticket's B4a table** (module parents: M3a) — one row per
+table, column, index or constraint added, altered, renamed or dropped, with type, nullability,
+default, keys, reversibility and purpose. A paragraph describing the change does not count;
+the table is what the developer reviews before approving.
+
 Example: `ai-workspace/sql/007_add_user_phone_number.sql`
 
 ### What a migration script must contain

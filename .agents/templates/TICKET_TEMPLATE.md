@@ -20,34 +20,57 @@
 
 # Part A — Summary
 
-> **Audience: technical lead / manager.** Must make sense without opening the code.
-> No file paths, no function names, no line numbers, no jargon — say "one extra database
-> query per row", not "N+1". Short bullets, not paragraphs.
+> **Audience: anyone trying to understand the change.** Put a compact, visual-first brief
+> before technical detail. Use phrases, labels, and short bullets. Scale it to the task;
+> omit fields that add no clarity. Diagrams are optional and must not add requirements.
 >
-> **Hard limit: 25 lines for all of Part A.** Every claim here is evidenced in Part B.
-> State it once here in plain language; Part B does not repeat it.
+> No file paths, function names, line numbers, or jargon. Every claim is evidenced in Part B.
+> Do not repeat the brief in Part B.
 >
-> **Write Part B first, then compress it into Part A.** A summary written before the
-> discovery is a guess.
+> **Write Part B first, then compose this brief from verified findings.**
 
-## A1. What is wrong
+## A0. At a glance
+
+- **Purpose:** [what is being built or changed]
+- **Actors / entry:** [who interacts, where it starts — omit if not useful]
+- **Flow:** [short ordered phrases, or a diagram when it clarifies the experience]
+- **Outcome:** [what the completed experience does or looks like]
+- **Scope:** [affected area; exclusions, or "see A4"]
+
+<!-- Keep this lightweight: a small change may use only Purpose, Outcome, and Scope.
+     For UI, a rough wireframe or before/after may clarify the experience. For workflows,
+     show transitions and decisions. Backend/data/API changes may use sequence or data-flow
+     diagrams. Use Mermaid or another text-based format supported by the renderer. Never
+     invent UI, states, or requirements; mark illustrative sketches as rough. -->
+
+## A1. Visual (optional)
+
+<!-- Include only when a visual explains the change faster than phrases. Delete otherwise. -->
+
+```mermaid
+flowchart LR
+  A[Entry point] --> B[User action] --> C[Expected result]
+```
+
+## A2. What is wrong
 
 - [One user- or business-visible symptom per bullet — what someone actually notices.]
 
-## A2. What changes
+## A3. What changes
 
 - [The after-state, verifiable. "Loading a page makes 2 database calls instead of 9."]
 
-## A3. How — in short
+## A4. How — in short
 
 1. [One line per step. Named by what it achieves, not how it is coded.]
 
-## A4. Impact & risk
+## A5. Impact & risk
 
 - **Touches:** [screens / endpoints / areas, in words]
 - **Could break:** [what to watch — or "nothing user-visible"]
 - **Not included:** [deferred item + why, one line — or "nothing"]
 - **Needs a human:** [SQL to run, approval, env var — or "nothing"]
+- **Database:** [e.g. "1 new table, 2 new fields — listed in B4a" — or "no change"]
 
 ---
 
@@ -92,6 +115,25 @@ Log (M9), get that re-approved, then resume this ticket.
 
 [The approach, referencing the specific files and functions found during discovery. Each
 step maps to a line in A3 — the technical detail of that step, not a second summary of it.]
+
+## B4a. Schema changes
+
+<!-- REQUIRED whenever the ticket touches the database schema (migration, new/changed/dropped
+     table, column, index, constraint). One row per object changed — prose in B4 does not
+     replace this table; it is what the developer reviews before approving. No schema change →
+     replace the table with exactly `None — no schema change`. Rules: .agents/rules/database.md -->
+
+**SQL script:** `ai-workspace/sql/NNN_description.sql` · **Executed:** PENDING (developer runs it)
+
+| # | Change | Table | Column / object | Type | Nullable | Default | Keys / constraints | Reversible | Purpose |
+|---|--------|-------|-----------------|------|----------|---------|--------------------|------------|---------|
+| 1 | ADD TABLE | `table_name` | — | — | — | — | PK `id` | Yes — drop table | [why it exists] |
+| 2 | ADD COLUMN | `table_name` | `column_name` | `varchar(20)` | NO | — | UNIQUE | Yes — drop column | [what it stores] |
+
+*Change* is one of `ADD TABLE` · `ADD COLUMN` · `ALTER COLUMN` · `RENAME` · `DROP` ·
+`ADD INDEX` · `ADD CONSTRAINT`. For `ALTER` / `RENAME`, write old → new in the changed cell.
+A backfill or data correction gets its own row (`Change` = `BACKFILL`, `Purpose` = which rows
+and why). Any `DROP` or non-reversible row also gets a line in A4 **Could break**.
 
 ## B5. Subtasks
 

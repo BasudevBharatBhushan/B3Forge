@@ -30,6 +30,11 @@ get quoted directly into the ticket, not summarized.
 
 ## Building the parent ticket
 
+Start Part A with a concise brief: purpose, actors/entry, module flow, outcome, and boundary.
+Use a component relationship or workflow diagram only when it makes the module shape easier
+to understand. Keep it grounded in the source and M2–M4 decisions; it complements, never
+replaces, the technical decomposition.
+
 1. **Discovery (M2), once for the whole module** — `query_graph` for existing subsystems
    this plugs into, `god_nodes` for shared abstractions it must respect, conventions to
    match. Condensed findings only, same rule as any ticket's Discovery.

@@ -112,6 +112,7 @@ max. **Part B** is the technical detail the implementing agent works from.
 | B2 Non-goals | Copied into every subagent brief |
 | B3 Discovery | Condensed graph findings |
 | B4 Plan | The plan-mode artifact, verbatim |
+| B4a Schema changes | Table, one row per table/column/index changed — or `None — no schema change` |
 | B5 Subtasks | Table: subtask, file(s), **`subagent_type`** (`impl-small`/`impl-mid`), state (`[ ]` / `[~]` / `[x]`) |
 | B6 Verification | Test cases authored now, run later or never |
 | B7 Behavior changes | ADDED / CHANGED / REMOVED rules, or `None` (refactor/chore only) |

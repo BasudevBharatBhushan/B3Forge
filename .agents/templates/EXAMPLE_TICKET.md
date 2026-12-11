@@ -84,6 +84,10 @@ disappears; the mapping stays synchronous.
 Foundation first: `invoice.model.ts` completes before `invoice.service.ts` starts, because
 the service imports the new method.
 
+## B4a. Schema changes
+
+None — no schema change
+
 ## B5. Subtasks
 
 | # | Subtask | File(s) | Agent | Done |

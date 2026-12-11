@@ -44,6 +44,10 @@ pattern where an existing one already fits.**
 - Tier per the normal test (`/dispatch`): if the shape is copied from a sibling almost
   verbatim, it's `impl-small`; if the sibling's pattern doesn't quite fit and needs
   judgment to adapt, it's `impl-mid`.
+- Lead Part A with a compact, phrase-driven brief for purpose, actors/entry, flow, outcome,
+  and scope as relevant. Use a rough UI representation for visible changes or a workflow
+  diagram when it clarifies the capability; omit visuals that add no clarity. The brief
+  complements the technical plan and must not introduce requirements.
 
 ---
 
