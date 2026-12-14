@@ -51,6 +51,22 @@ flowchart LR
     R --> C[Mark complete]
 ```
 
+## Featured skills
+
+Skills load on demand, so you get the judgment without paying for it in every session.
+
+| Skill | What it gives you |
+|-------|-------------------|
+| **`/steve-jobs`** | Product judgment: focus, subtract, craft the hidden parts. Cuts scope in ticket plans, checks diffs for the simplest thing that works, and shapes demos around one story. Proposes cuts; you decide. |
+| **`/concise`** | Notes, not essays. Every reply leads with the outcome, marks facts vs. assumptions, and never trims risks for brevity. |
+| **`/discovery`** | Graph-first discovery: query the knowledge graph, then read only the files that matter. |
+| **`/dispatch`** | Hands work to `impl-small` / `impl-mid` with a fixed 5-field brief and a 3-field return. No context bloat. |
+| **`/resume`** | Picks up an in-flight ticket in a fresh session; git state wins over memory. |
+| **`/review`** | A fresh-context, evidence-based review of a finished diff, with `file:line` proof. |
+| **`/ui-responsiveness`** | A breakpoint-by-breakpoint audit, with each visual change approved before it's made. |
+
+See `.claude/skills/` for the full set, including one skill per ticket type.
+
 ---
 
 ## Adopt it
@@ -239,6 +255,7 @@ docs/plans/                          Implementation plans, including v0.3.
     review/ security-review/         fresh-context review; security-sensitive changes
     build-fix/ research/ lesson-review/
     concise/                         /concise — notes-style response standard
+    steve-jobs/                      /steve-jobs — focus, simplicity, craft in plans, builds, demos
 
 .codex/                              Capability-limited Codex adapter
 .cursor/                             Capability-limited Cursor adapter

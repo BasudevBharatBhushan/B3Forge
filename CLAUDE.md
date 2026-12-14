@@ -81,6 +81,7 @@ Unclear → ask. Selecting a type means invoking its skill.
 | Before setting COMPLETED | `/close-ticket` |
 | Developer asks for tests | `/testing` |
 | Viewport audit | `/ui-responsiveness` |
+| Plan · diff · demo | `/steve-jobs` |
 
 A skill that contradicts this file is wrong.
 
