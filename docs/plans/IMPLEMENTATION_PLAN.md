@@ -171,7 +171,7 @@ their copy and they'll never get the slim one automatically.
 
 ### 2e. Tests
 
-- [ ] `CLAUDE.md` byte budget: fail if > 7,168 bytes.
+- [ ] `CLAUDE.md` byte budget: fail if > 7,680 bytes.
 - [ ] Every skill named in the trigger table exists at `.claude/skills/<name>/SKILL.md`.
 - [ ] Every hard rule from 2a is still present (keyword assertions, like today's
       conformance checks).

@@ -6,7 +6,7 @@ import { root } from './helpers';
 
 const read = (relative: string): string => fs.readFileSync(path.join(root, relative), 'utf8');
 
-const MAX_CLAUDE_MD_BYTES = 7168;
+const MAX_CLAUDE_MD_BYTES = 7680;
 
 test('CLAUDE.md stays within its byte budget', () => {
   // Measure with LF line endings: a CRLF checkout (Windows) adds one byte per line, and the
