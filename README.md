@@ -6,7 +6,7 @@ consumption with full context**.
 Stack-agnostic. Battle-tested — every rule here came from a production codebase where the
 looser version of it failed. `LESSONS.md` records exactly how.
 
-Measured: the always-loaded `CLAUDE.md` is now **7,131 bytes (~1,800 tokens)** per session,
+Measured: the always-loaded `CLAUDE.md` is now **7,127 bytes (~1,800 tokens)** per session,
 down from 22,351 bytes (~5,500 tokens) in 0.2. Procedures load on demand as skills:
 `/ticket`, `/discovery`, `/dispatch`, `/resume`, `/close-ticket`, `/testing`, plus one skill
 per ticket type. Safety rules stay in `CLAUDE.md`; skills only add procedure.
@@ -238,6 +238,7 @@ docs/plans/                          Implementation plans, including v0.3.
     refactor/                        /refactor — behavior-preserving restructuring
     review/ security-review/         fresh-context review; security-sensitive changes
     build-fix/ research/ lesson-review/
+    concise/                         /concise — notes-style response standard
 
 .codex/                              Capability-limited Codex adapter
 .cursor/                             Capability-limited Cursor adapter

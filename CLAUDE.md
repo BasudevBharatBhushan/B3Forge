@@ -76,6 +76,7 @@ Unclear → ask. Selecting a type means invoking its skill.
 | Before writing or editing a ticket | `/ticket` |
 | Before writing a plan | `/discovery` |
 | Before dispatching a subagent | `/dispatch` |
+| Session starts | `/concise` |
 | Session starts with a ticket in flight | `/resume` |
 | Before setting COMPLETED | `/close-ticket` |
 | Developer asks for tests | `/testing` |
@@ -85,9 +86,9 @@ A skill that contradicts this file is wrong.
 
 ## 5. Standing Rules
 
-- **Communication.** Brief a technical manager: outcome first, short bullets, only what the
-  decision needs, no repetition or dumps; detail when asked. Conversation only — files follow
-  templates; the dispatch return format wins.
+- **Communication.** Every reply follows `/concise` (load at session start): notes, outcome
+  first, detail when asked. Conversation only — files follow templates; the dispatch return
+  format wins.
 - **Database.** Never CRUD a real database. Schema change → SQL to
   `ai-workspace/sql/NNN_description.sql`, developer reviews and runs it, then update
   `ai-workspace/docs/db-architecture.md`.
